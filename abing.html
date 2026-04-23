@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMK Unggul Masa Depan | Profil Sekolah</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #00d2ff;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --glass: rgba(255, 255, 255, 0.9);
+            --card-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            padding: 15px 8%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        nav ul li { margin-left: 30px; }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover { color: var(--primary); }
+
+        .btn-nav {
+            background: var(--primary);
+            color: #fff !important;
+            padding: 10px 22px;
+            border-radius: 12px;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(37, 99, 235, 0.7)), 
+                        url('https://images.unsplash.com/photo-1523050853064-8521a3030242?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        /* Global Section Styling */
+        section { padding: 100px 8%; }
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 50px;
+        }
+
+        /* Jurusan Cards */
+        .grid-jurusan {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            transition: 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--card-shadow);
+            border-color: var(--primary);
+        }
+
+        .card h3 { color: var(--primary); margin-bottom: 10px; }
+
+        /* Ekstrakurikuler Section */
+        .ekstra-bg { background: #fefefe; }
+        .grid-ekstra {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .ekstra-item {
+            background: #fff;
+            padding: 25px;
+            text-align: center;
+            border-radius: 15px;
+            border: 1px dashed #cbd5e1;
+            transition: 0.3s;
+        }
+
+        .ekstra-item:hover {
+            background: var(--primary);
+            color: #fff;
+            border-style: solid;
+        }
+
+        .ekstra-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+
+        /* Form Section */
+        .form-section { background: #f1f5f9; }
+        .form-container {
+            background: #fff;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; }
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; outline: none;
+        }
+
+        .btn-submit {
+            width: 100%; padding: 15px; background: var(--primary); color: white; border: none;
+            border-radius: 10px; font-weight: 700; cursor: pointer;
+        }
+
+        footer { background: var(--dark); color: #94a3b8; padding: 30px; text-align: center; }
+
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">SMK <span>UNGGUL</span></div>
+            <ul>
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#jurusan">Jurusan</a></li>
+                <li><a href="#ekstra">Eskul</a></li>
+                <li><a href="#kontak" class="btn-nav">Daftar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="beranda" class="hero">
+        <div class="hero-content">
+            <h1>Membangun Skill <br><span>Masa Depan</span></h1>
+            <p>Unggul dalam prestasi, kreatif dalam berkarya.</p>
+        </div>
+    </section>
+
+    <section id="jurusan">
+        <h2 class="section-title">Program Keahlian</h2>
+        <div class="grid-jurusan">
+            <div class="card"><h3>DKV</h3><p>Desain Komunikasi Visual</p></div>
+            <div class="card"><h3>PPLG</h3><p>Pengembangan Perangkat Lunak</p></div>
+            <div class="card"><h3>PM</h3><p>Pemasaran</p></div>
+            <div class="card"><h3>TBS</h3><p>Tata Busana</p></div>
+            <div class="card"><h3>BCF</h3><p>Broadcasting & Film</p></div>
+            <div class="card"><h3>AKL</h3><p>Akuntansi</p></div>
+        </div>
+    </section>
+
+    <section id="ekstra" class="ekstra-bg">
+        <h2 class="section-title">Ekstrakurikuler</h2>
+        <div class="grid-ekstra">
+            <div class="ekstra-item"><span class="ekstra-icon">⚜️</span><h4>Pramuka</h4></div>
+            <div class="ekstra-item"><span class="ekstra-icon">⛰️</span><h4>Sispala</h4></div>
+            <div class="ekstra-item"><span class="ekstra-icon">🏐</span><h4>Volly</h4></div>
+            <div class="ekstra-item"><span class="ekstra-icon">⚽</span><h4>Futsal</h4></div>
+            <div class="ekstra-item"><span class="ekstra-icon">🏀</span><h4>Basket</h4></div>
+            <div class="ekstra-item"><span class="ekstra-icon">🔬</span><h4>KIR</h4></div>
+            <div class="ekstra-item"><span class="ekstra-icon">🕌</span><h4>IRMA</h4></div>
+            <div class="ekstra-item"><span class="ekstra-icon">🥋</span><h4>Bela Diri</h4></div>
+            <div class="ekstra-item"><span class="ekstra-icon">🇮🇩</span><h4>Paskibra</h4></div>
+            <div class="ekstra-item"><span
+                            <div class="input-group">
+                    <label>Alasan Memilih Sekolah Ini</label>
+                    <textarea rows="4" placeholder="Tuliskan motivasi singkat Anda..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Kirim Formulir</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 SMKN 1 Banjar. Dibangun untuk Generasi Juara.</p>
+    </footer>
+
+</body>
+</html>
